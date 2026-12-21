@@ -107,6 +107,19 @@ def initialize_database():
             db.execute("ALTER TABLE subscription_plans ADD COLUMN duration TEXT NOT NULL DEFAULT 'month'")
         if "active" not in plan_columns:
             db.execute("ALTER TABLE subscription_plans ADD COLUMN active INTEGER NOT NULL DEFAULT 1")
+
+
+                # Seed default plans if empty
+    plan_count = db.execute("SELECT COUNT(*) FROM subscription_plans").fetchone()[0]
+    if plan_count == 0:
+        db.execute("INSERT INTO subscription_plans (name, price, duration, description, features, active) VALUES (?, ?, ?, ?, ?, 1)",
+                   ("Free", 0, "month", "Start streaming for free", "Basic streaming • 1 channel • Community support"))
+        db.execute("INSERT INTO subscription_plans (name, price, duration, description, features, active) VALUES (?, ?, ?, ?, ?, 1)",
+                   ("Pro", 199, "month", "For growing creators", "HD streaming • 3 channels • No watermark • Priority support"))
+        db.execute("INSERT INTO subscription_plans (name, price, duration, description, features, active) VALUES (?, ?, ?, ?, ?, 1)",
+                   ("Premium", 499, "month", "For professional creators", "4K streaming • Unlimited channels • Premium effects • 24/7 support"))
+
+
         content_columns = {row[1] for row in db.execute("PRAGMA table_info(contents)").fetchall()}
         if "user_id" not in content_columns:
             db.execute("ALTER TABLE contents ADD COLUMN user_id INTEGER")

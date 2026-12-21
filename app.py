@@ -115,9 +115,9 @@ def initialize_database():
         db.execute("INSERT INTO subscription_plans (name, price, duration, description, features, active) VALUES (?, ?, ?, ?, ?, 1)",
                    ("Free", 0, "month", "Start streaming for free", "Basic streaming • 1 channel • Community support"))
         db.execute("INSERT INTO subscription_plans (name, price, duration, description, features, active) VALUES (?, ?, ?, ?, ?, 1)",
-                   ("Pro", 199, "month", "For growing creators", "HD streaming • 3 channels • No watermark • Priority support"))
+                   ("basic", 472.00, "month", "For growing creators", "HD streaming • 3 channels • No watermark • Priority support"))
         db.execute("INSERT INTO subscription_plans (name, price, duration, description, features, active) VALUES (?, ?, ?, ?, ?, 1)",
-                   ("Premium", 499, "month", "For professional creators", "4K streaming • Unlimited channels • Premium effects • 24/7 support"))
+                   ("Pro", 872.00, "month", "For professional creators", "4K streaming • Unlimited channels • Premium effects • 24/7 support"))
 
 
         content_columns = {row[1] for row in db.execute("PRAGMA table_info(contents)").fetchall()}
